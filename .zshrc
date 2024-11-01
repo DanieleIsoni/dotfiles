@@ -37,6 +37,7 @@ plugins+=(
     kubectl
     poetry
     terraform
+    zellij
     zoxide
     zsh-syntax-highlighting
     zsh-autosuggestions
