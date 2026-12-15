@@ -77,7 +77,6 @@ which delta >/dev/null || brew install git-delta
 which fd >/dev/null || brew install fd
 which fzf >/dev/null || (brew install fzf && $(brew --prefix)/opt/fzf/install --key-bindings --completion --update-rc)
 which gh >/dev/null || brew install gh
-which ghostty >/dev/null || brew install --cask ghostty
 which git >/dev/null || brew install git
 which git-flow >/dev/null || brew install git-flow-avh
 which gpg >/dev/null || brew install gnupg
@@ -108,6 +107,7 @@ if is_macos; then
 
     which zen >/dev/null || brew install zen
     which orb >/dev/null || brew install orbstack
+    which ghostty >/dev/null || brew install --cask ghostty
 
     brew install bitwarden
     brew install rocket
