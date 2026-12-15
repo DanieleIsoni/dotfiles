@@ -76,9 +76,11 @@ which codex >/dev/null || brew install codex
 which delta >/dev/null || brew install git-delta
 which fd >/dev/null || brew install fd
 which fzf >/dev/null || (brew install fzf && $(brew --prefix)/opt/fzf/install --key-bindings --completion --update-rc)
+which gh >/dev/null || brew install gh
 which ghostty >/dev/null || brew install --cask ghostty
 which git >/dev/null || brew install git
 which git-flow >/dev/null || brew install git-flow-avh
+which gpg >/dev/null || brew install gnupg
 which gum >/dev/null || brew install gum # Needed for sesh
 which jq >/dev/null || brew install jq
 which k9s >/dev/null || brew install k9s
@@ -149,6 +151,12 @@ CONFIG_DIR="$HOME/.config"
 DOTFILES_CONFIG_DIR="$DOTFILES_DIR/config"
 
 mkdir -p $CONFIG_DIR
+
+## GitHub CLI
+GH_CONFIG_DIR="$CONFIG_DIR/gh"
+if [ ! -e "$GH_CONFIG_DIR" ] && [ ! -L "$GH_CONFIG_DIR" ]; then
+    ln -s "$DOTFILES_CONFIG_DIR/gh" "$GH_CONFIG_DIR"
+fi
 
 ## Ghostty
 GHOSTTY_CONFIG_DIR="$CONFIG_DIR/ghostty"

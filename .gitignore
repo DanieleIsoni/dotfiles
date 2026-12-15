@@ -11,6 +11,9 @@ config/tmux/plugins/**/*
 # karabiner
 config/karabiner/automatic_backups
 
+# GitHub CLI accounts and credentials
+/config/gh/hosts.yml
+
 # lazygit
 config/lazygit/state.yml
 
