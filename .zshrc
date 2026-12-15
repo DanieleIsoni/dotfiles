@@ -213,3 +213,8 @@ zvm_after_init_commands+=(eval "$(atuin init zsh)")
 
 # Starship
 type starship_zle-keymap-select >/dev/null || eval "$(starship init zsh)"
+
+# Start new Rex terminals at their rex-sesh project root (Mac and iPad).
+if [ -r "$HOME/dev/rex-sesh/rex-shell.zsh" ]; then
+    source "$HOME/dev/rex-sesh/rex-shell.zsh"
+fi

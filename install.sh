@@ -135,10 +135,25 @@ if is_macos; then
     mas install 747648890  # Telegram
     mas install 1607635845 # Velja
     mas install 310633997 # WhatsApp
-fi
 
-if is_linux; then
+    # https://www.superlogical.com/rex/docs/installation
+    if [ ! -d /Applications/Rex.app ] && [ ! -d "$HOME/Applications/Rex.app" ]; then
+        (
+            tmp=$(mktemp -d) || exit 1
+            trap 'if [ -d "$tmp/mount" ]; then hdiutil detach "$tmp/mount"; fi
+                  rm -f "$tmp/Rex.dmg"; rmdir "$tmp"' EXIT
+            curl -fsSL https://blob.superlogical.com/download/rex-app/stable/latest.dmg -o "$tmp/Rex.dmg" || exit 1
+            hdiutil attach -readonly -nobrowse -mountpoint "$tmp/mount" "$tmp/Rex.dmg" || exit 1
+            codesign --verify --strict -R='anchor apple generic and identifier "com.superlogical.rex" and certificate leaf[subject.OU] = "AG92C3PT77"' "$tmp/mount/Rex.app" || exit 1
+            ditto "$tmp/mount/Rex.app" /Applications/Rex.app
+        )
+    fi
+elif is_linux; then
     which tailscale >/dev/null || curl -fsSL https://tailscale.com/install.sh | sh
+
+    if ! command -v rex >/dev/null; then
+        (set -o pipefail; curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh)
+    fi
 fi
 
 if [ ! -d "$HOME/.virtualenvs" ]; then
