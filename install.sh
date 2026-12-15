@@ -158,6 +158,12 @@ if [ ! -e "$GH_CONFIG_DIR" ] && [ ! -L "$GH_CONFIG_DIR" ]; then
     ln -s "$DOTFILES_CONFIG_DIR/gh" "$GH_CONFIG_DIR"
 fi
 
+## Codex writes local project trust and runtime settings into this file.
+CODEX_CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
+if [ ! -e "$CODEX_CONFIG" ] && [ ! -L "$CODEX_CONFIG" ]; then
+    mkdir -p -m 700 "$(dirname "$CODEX_CONFIG")" && install -m 600 "$DOTFILES_CONFIG_DIR/codex/config.toml" "$CODEX_CONFIG"
+fi
+
 ## Ghostty
 GHOSTTY_CONFIG_DIR="$CONFIG_DIR/ghostty"
 if [ ! -d $GHOSTTY_CONFIG_DIR ]; then

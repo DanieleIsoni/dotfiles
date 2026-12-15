@@ -1,0 +1,48 @@
+# Copied on first install. Codex stores project trust and local state in the live file.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+plan_mode_reasoning_effort = "xhigh"
+approvals_reviewer = "guardian_subagent"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[tui]
+status_line = ["context-used", "five-hour-limit", "weekly-limit", "model-name", "model-with-reasoning"]
+
+[features]
+hooks = true
+js_repl = false
+memories = true
+chronicle = false
+
+[memories]
+generate_memories = true
+use_memories = true
+
+[desktop]
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = true
+defaultTerminalLocation = "bottom"
+preventSleepWhileRunning = true
+show-context-window-usage = true
+usePointerCursors = false
+followUpQueueMode = "queue"
+git-pull-request-merge-method = "squash"
+
+[mcp_servers.cloudflare]
+url = "https://mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-docs]
+url = "https://docs.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-bindings]
+url = "https://bindings.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-builds]
+url = "https://builds.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-observability]
+url = "https://observability.mcp.cloudflare.com/mcp"
+
+[plugins."cloud-environment@openai-curated-remote"]
+enabled = true
